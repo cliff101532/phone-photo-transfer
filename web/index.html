@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef"><title>隨拍傳｜手機照片直達電腦</title>
+  <link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">隨拍傳<span>PHOTO INBOX</span></a><span id="connection" role="status" class="badge">連線中</span></header>
+<main>
+  <section class="intro"><p class="eyebrow">手機 → 電腦 · 同一個 Wi-Fi</p><h1>拍下來，<br>直接傳過來。</h1><p class="lead">照片留在你的電腦。選好就傳，不必安裝 App。</p></section>
+  <section class="app-download"><div><strong>也可以用 Android App</strong><p>掃碼配對、拍照直傳，下次打開就能用。</p></div><a class="secondary" href="/static/android/install.html">下載 Android App ↗</a></section>
+  <section id="pairing" class="card pairing" hidden>
+    <div><span class="step">01 / 手機配對</span><h2>掃一下，開始傳照片</h2><p>手機連上與電腦相同的 Wi-Fi，<br>用相機或掃碼工具開啟右側連結。</p>
+    <label for="network">電腦的網路位址</label><select id="network"></select>
+    <div class="pair-actions"><button id="copy" class="secondary">複製手機連結</button><span id="copy-result" role="status"></span></div>
+    <p class="small">連不上？確認手機的 Wi-Fi；若 Windows 阻擋連線，執行資料夾內的「允許手機連線」捷徑。</p></div>
+    <div class="qr-wrap"><img id="qr" alt="手機掃描此 QR Code 配對" width="230" height="230"><span>用手機掃描</span></div>
+  </section>
+  <section id="agent" class="card" hidden>
+    <div class="section-top"><div><span class="step">AI / 手機建模任務</span><h2>照片＋指示 → Claude → Fusion</h2></div><span id="agent-env" class="badge subtle">檢查中</span></div>
+    <label class="switch"><input type="checkbox" id="auto-enabled"><span>允許手機任務<strong>自動執行</strong>（這台電腦會在背景呼叫 Claude 操作 Fusion）</span></label>
+    <div class="budget"><label for="budget">單次預算上限（USD）</label><input id="budget" type="number" min="0.5" max="50" step="0.5"><span id="agent-saved" role="status"></span></div>
+    <p class="small">未勾選時，手機送來的任務一律排隊，由你在 Claude Code 用 photo-inbox MCP 領取。此設定只能在這台電腦上變更。</p>
+    <div id="tasks" class="tasks"></div><p id="tasks-empty" class="small">還沒有任務。</p>
+  </section>
+  <section id="unpaired" class="card" hidden><h2>先與電腦配對</h2><p>請掃描電腦接收頁面的 QR Code；配對後，就可以拍照傳送。</p></section>
+  <section id="sender" class="card sender" hidden>
+    <div class="section-top"><div><span class="step">02 / 拍照或選取檔案</span><h2>把這一刻送到電腦</h2></div><span class="badge subtle">保留上傳原檔</span></div>
+    <div class="actions"><button id="camera" class="primary"><span class="button-icon">◎</span>拍一張照片</button><button id="choose" class="secondary"><span class="button-icon">＋</span>從相簿選取</button></div>
+    <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+    <input id="files-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,.heic,.heif,.mp4,.mov,video/mp4,video/quicktime" multiple hidden>
+    <p class="small">選好後自動上傳 · 照片最多 40 MiB · MP4／MOV 最多 1 GiB<br>傳送完成前，請保持此頁開啟。</p>
+    <div id="queue" class="queue" aria-live="polite"></div>
+  </section>
+  <section id="received" hidden><div class="section-top"><div><span class="step">03 / 電腦已收到</span><h2>最近收到的檔案 <span id="count" class="count">0</span></h2></div><button id="refresh" class="text-button">重新整理 ↻</button></div>
+    <p id="folder" class="folder"></p><div id="gallery" class="gallery"></div><div id="empty" class="empty"><span>↗</span><p>第一張照片，準備就緒。</p><small>傳送成功的照片會出現在這裡。</small></div>
+  </section>
+  <p id="notice" class="notice" role="alert" hidden></p>
+</main><footer>隨拍傳 · 你的照片，直接抵達。</footer>
+</body></html>

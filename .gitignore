@@ -1,0 +1,8 @@
+.venv/
+data/
+收到的照片/
+__pycache__/
+*.pyc
+*.lnk
+使用入口/QR碼圖片/
+dist/
